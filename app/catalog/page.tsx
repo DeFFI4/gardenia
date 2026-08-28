@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -10,9 +10,11 @@ import type { Product, Category } from '@/lib/data';
 import { useTheme } from '@/context/ThemeContext';
 import { products as MOCK_PRODUCTS, categories as MOCK_CATEGORIES } from '@/lib/data';
 
+export const dynamic = 'force-dynamic';
+
 type SortOption = 'price-asc' | 'price-desc' | 'name' | 'featured';
 
-function CatalogPage() {
+function CatalogContent() {
   const { theme } = useTheme();
   const searchParams = useSearchParams();
   const urlQuery = searchParams.get('q') || '';
@@ -275,4 +277,14 @@ function CatalogPage() {
   );
 }
 
-export default CatalogPage;
+export default function CatalogPage() {
+  return (
+    <Suspense fallback={
+      <div className="flex items-center justify-center min-h-[60vh]">
+        <div className="w-10 h-10 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+      </div>
+    }>
+      <CatalogContent />
+    </Suspense>
+  );
+}
