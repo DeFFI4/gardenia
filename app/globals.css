@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-paper: #f8f1e3;
+  --color-paper-dark: #f0e6d3;
+  --color-ink: #3f2a1e;
+  --color-ink-light: #6b4f3f;
+  --color-ink-muted: #9c8a7a;
+  --color-moss: #4a7043;
+  --color-moss-light: #6b8f5e;
+  --color-moss-dark: #345230;
+  --color-terra: #c26f3d;
+  --color-terra-light: #d99165;
+  --color-terra-dark: #9e5428;
+  --color-cream: #fffdf8;
+  --color-linen: #efe8dd;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%233f2a1e' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Merriweather', serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* Global Amicro Modern UI Theme Overrides */
+  html[data-theme="amicro"] body {
+    background-color: #020617 !important; /* bg-slate-950 */
+    color: #f8fafc !important; /* text-slate-100 */
+    background-image: none !important;
+    font-family: 'Outfit', 'Nunito', sans-serif !important;
+  }
+
+  html[data-theme="amicro"] h1,
+  html[data-theme="amicro"] h2,
+  html[data-theme="amicro"] h3,
+  html[data-theme="amicro"] h4,
+  html[data-theme="amicro"] h5,
+  html[data-theme="amicro"] h6 {
+    font-family: 'Outfit', sans-serif !important;
+    color: #ffffff !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  html[data-theme="amicro"] .bg-paper,
+  html[data-theme="amicro"] .bg-cream,
+  html[data-theme="amicro"] .bg-linen,
+  html[data-theme="amicro"] .bg-paper-dark\/30 {
+    background-color: #020617 !important;
+  }
+
+  html[data-theme="amicro"] .text-ink {
+    color: #f8fafc !important;
+  }
+  html[data-theme="amicro"] .text-ink-light {
+    color: #94a3b8 !important; /* text-slate-400 */
+  }
+  html[data-theme="amicro"] .text-ink-muted {
+    color: #64748b !important; /* text-slate-500 */
+  }
+
+  html[data-theme="amicro"] .sketch-card {
+    background-color: rgba(15, 23, 42, 0.8) !important;
+    border: 1px solid rgba(30, 41, 59, 0.9) !important;
+    border-radius: 1.5rem !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5) !important;
+    backdrop-filter: blur(16px) !important;
+    color: #f8fafc !important;
+  }
+
+  html[data-theme="amicro"] .sketch-card:hover {
+    transform: translateY(-4px) !important;
+    border-color: rgba(16, 185, 129, 0.4) !important;
+    box-shadow: 0 25px 30px -5px rgba(16, 185, 129, 0.1) !important;
+  }
+
+  html[data-theme="amicro"] .sketch-button {
+    background: #10b981 !important;
+    color: #020617 !important;
+    border: 1px solid rgba(16, 185, 129, 0.5) !important;
+    border-radius: 1rem !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 700 !important;
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.25) !important;
+  }
+
+  html[data-theme="amicro"] .sketch-button:hover {
+    background: #34d399 !important;
+    transform: scale(1.03) !important;
+    box-shadow: 0 15px 20px -3px rgba(16, 185, 129, 0.35) !important;
+  }
+
+  html[data-theme="amicro"] .sketch-input {
+    background: #0f172a !important;
+    border: 1px solid #1e293b !important;
+    border-radius: 1rem !important;
+    color: #ffffff !important;
+    font-family: 'Outfit', sans-serif !important;
+  }
+
+  html[data-theme="amicro"] .sketch-input:focus {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2) !important;
+  }
+}
+
+@layer components {
+  .sketch-border {
+    border: 1.5px solid var(--color-ink);
+    border-radius: 2px 255px 3px 25px / 255px 5px 225px 5px;
+    position: relative;
+  }
+  .sketch-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 1px solid var(--color-ink);
+    border-radius: 255px 5px 225px 5px / 2px 255px 3px 25px;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  .sketch-border-lg {
+    border: 2px solid var(--color-ink);
+    border-radius: 3px 265px 7px 25px / 265px 7px 235px 7px;
+  }
+  .sketch-border-sm {
+    border: 1px solid var(--color-ink);
+    border-radius: 2px 125px 3px 15px / 125px 5px 115px 5px;
+  }
+  .sketch-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.125rem;
+    color: var(--color-cream);
+    background: var(--color-moss);
+    border: 2px solid var(--color-ink);
+    border-radius: 255px 5px 225px 5px / 5px 225px 5px 255px;
+    box-shadow: 2px 3px 0px 0px rgba(63, 42, 30, 0.2);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .sketch-button:hover {
+    transform: translate(-1px, -1px) rotate(-0.5deg);
+    box-shadow: 3px 4px 0px 0px rgba(63, 42, 30, 0.3);
+    background: var(--color-moss-light);
+  }
+  .sketch-button:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px 0px rgba(63, 42, 30, 0.2);
+  }
+  .sketch-button-terra {
+    background: var(--color-terra);
+  }
+  .sketch-button-terra:hover {
+    background: var(--color-terra-light);
+  }
+  .sketch-button-ghost {
+    background: transparent;
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink);
+  }
+  .sketch-button-ghost:hover {
+    background: rgba(63, 42, 30, 0.05);
+  }
+  .sketch-card {
+    background: var(--color-cream);
+    border: 1.5px solid var(--color-ink);
+    border-radius: 2px 255px 3px 25px / 255px 5px 225px 5px;
+    box-shadow: 2px 3px 0px 0px rgba(63, 42, 30, 0.12);
+    transition: all 0.3s ease;
+  }
+  .sketch-card:hover {
+    transform: translate(-2px, -2px) rotate(-0.3deg);
+    box-shadow: 4px 5px 0px 0px rgba(63, 42, 30, 0.18);
+  }
+  .sketch-input {
+    background: var(--color-cream);
+    border: 1.5px solid var(--color-ink-light);
+    border-radius: 255px 5px 225px 5px / 5px 225px 5px 255px;
+    padding: 0.625rem 1rem;
+    font-family: 'Nunito', sans-serif;
+    color: var(--color-ink);
+    outline: none;
+    transition: all 0.2s ease;
+  }
+  .sketch-input:focus {
+    border-color: var(--color-moss);
+    box-shadow: 2px 2px 0px 0px rgba(74, 112, 67, 0.15);
+  }
+  .sketch-text {
+    font-family: 'Patrick Hand', cursive;
+  }
+  .ink-stroke {
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .leaf-icon {
+    stroke: var(--color-moss);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .paper-shadow {
+    box-shadow: 2px 3px 0px 0px rgba(63, 42, 30, 0.15);
+  }
+  .divider-sketch {
+    height: 2px;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='2' viewBox='0 0 40 2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 1 Q10 2 20 1 T40 1' stroke='%233f2a1e' fill='none' stroke-width='1'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    opacity: 0.3;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
